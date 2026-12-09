@@ -1,4 +1,4 @@
-#### VisionAgent: An Agentic Computer Vision Toolkit
+## VisionAgent: An Agentic Computer Vision Toolkit
 
 ### 1. Core Idea
 Instead of building one fixed computer-vision pipeline, build an LLM agent that can solve arbitrary visual tasks by choosing and chaining from a library of vision skills — object detection, segmentation, OCR, depth estimation, pose estimation, captioning, inpainting, etc. The user gives a natural-language instruction plus an image; the agent plans, calls the right skill(s) in sequence, and returns an annotated image plus an explanation. The important idea is that the LLM never reads a raw image, instead given the ask of the people in form of text, it picks the right skill to do the forensic of that image and with each tool, it uncovers the hidden reasons and findings.
