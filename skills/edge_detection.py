@@ -33,3 +33,6 @@ def edge_by_sobel(image):
 # cv2.imshow("Sobel edge detection", processed_img)
 # cv2.waitKey(0)
 # cv2.destroyAllWindows()
+
+
+# next is Laplacian Operator
