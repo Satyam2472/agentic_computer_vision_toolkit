@@ -9,6 +9,10 @@ After converting the image into grayscale, we can apply various edge detection t
 """
 # img = cv2.imread("data/exampleimage.jpg", cv2.IMREAD_GRAYSCALE)
 
+"""
+Sobel filter - It measures the change in the intensity in X and Y direction
+"""
+
 
 def edge_by_sobel(image):
 
@@ -28,11 +32,51 @@ def edge_by_sobel(image):
 
     return grad_magnitude
    
+"""
+Laplacian Operator - unlike Sobel filter, it measures the change in intensity in all direction
+to detect areas where the intensity changes rapidly in any direction—these areas correspond to edges.
+and it uses second order differential 
 
-# processed_img = edge_by_sobel("data/exampleimage.jpg")
-# cv2.imshow("Sobel edge detection", processed_img)
+"""
+
+def edge_by_laplacian(image):
+    
+    img = cv2.imread(image, cv2.IMREAD_GRAYSCALE)
+
+    laplacian = cv2.Laplacian(img, cv2.CV_64F)
+
+    laplacian_abs = cv2.convertScaleAbs(laplacian)
+
+    return laplacian_abs
+
+
+"""
+Canny Edge Detection - it is still one of the most reliable edge detection algorithms.
+Canny Edge Detection is one of the most popular edge-detection methods in use today because it is so robust and flexible.
+
+Steps in Canny edge detection-
+1. Noise Reduction
+2. Calculating the Intensity Gradient of the Image
+3. Suppression of False Edges
+4. Hysteresis Thresholding
+
+"""
+def edge_by_canny(image):
+
+    img = cv2.imread(image, cv2.IMREAD_GRAYSCALE)
+    # gaussian blur
+    blur = cv2.GaussianBlur(img, (7, 7), 1.2)
+
+    # apply the Canny edge detection
+    edges = cv2.Canny(blur, threshold1=20, threshold2=60)
+
+    return edges
+
+
+
+# processed_img = edge_by_canny("data/exampleimage.jpg")
+# cv2.imshow("edge detection", processed_img)
 # cv2.waitKey(0)
 # cv2.destroyAllWindows()
 
 
-# next is Laplacian Operator
