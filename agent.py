@@ -43,7 +43,7 @@ def agentic_tool_analysis(msg):
             "Content-Type": "application/json",
         },
         data=json.dumps({
-            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "model": "google/gemma-4-26b-a4b-it:free",
             
             "messages": [
                 {
@@ -55,7 +55,9 @@ def agentic_tool_analysis(msg):
         })
     ).json()
 
-    return response["choices"][0]["message"]["content"]
+    return response['choices'][0]['message']["content"]
+    # print(response)
+    # return response
 
 # --- 2. Parse the model's tool-list output robustly ---
 
@@ -127,7 +129,7 @@ def send_to_agent_for_reasoning(image: Image.Image, stacked_meta: list[dict], or
         url="https://openrouter.ai/api/v1/chat/completions",
         headers={"Authorization": f"Bearer {LLM_API_KEY}", "Content-Type": "application/json"},
         data=json.dumps({
-            "model": "nvidia/nemotron-3.5-super-vl:free",  # needs vision support
+            "model": "google/gemma-4-26b-a4b-it:free",  # needs vision support
             "messages": [{"role": "user", "content": content}],
         }),
     )
