@@ -21,6 +21,7 @@ def ocr(image):
     denoising = cv2.medianBlur(img, 5)
 
     text = pytesseract.image_to_string(img)
-    return text
+    return {"image": image, "meta": {"tool": "ocr", "extracted_text": text}}
+    # return text
 
 

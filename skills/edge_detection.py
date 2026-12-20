@@ -30,7 +30,10 @@ def edge_by_sobel(image):
     # display processed image
     # cv2.imshow("Sobel edge detection", grad_magnitude)
 
-    return grad_magnitude
+    return {"image": grad_magnitude, "meta": {"tool": "edge_by_sobel"}}
+
+
+    # return grad_magnitude
    
 """
 Laplacian Operator - unlike Sobel filter, it measures the change in intensity in all direction
@@ -47,7 +50,9 @@ def edge_by_laplacian(image):
 
     laplacian_abs = cv2.convertScaleAbs(laplacian)
 
-    return laplacian_abs
+    return {"image": laplacian_abs, "meta": {"tool": "edge_by_laplacian"}}
+
+    # return laplacian_abs
 
 
 """
@@ -70,7 +75,9 @@ def edge_by_canny(image):
     # apply the Canny edge detection
     edges = cv2.Canny(blur, threshold1=20, threshold2=60)
 
-    return edges
+    return {"image": edges, "meta": {"tool": "edge_by_canny"}}
+
+    # return edges
 
 
 
