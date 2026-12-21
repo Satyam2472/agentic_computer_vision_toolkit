@@ -2,6 +2,26 @@
 # import the library
 import cv2
 import pandas as pd
+from PIL import Image
+import numpy as np
+
+
+def _to_grayscale_array(image) -> np.ndarray:
+    """
+    Accepts either a PIL.Image or a numpy array (grayscale or BGR/RGB) and
+    returns a single-channel grayscale numpy array, ready for OpenCV ops.
+    Does NOT touch disk — this is for in-memory pipeline images, not file paths.
+    """
+    if isinstance(image, np.ndarray):
+        if image.ndim == 2:
+            return image
+        # Assume BGR, since that's what earlier cv2 steps in this pipeline produce
+        return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+    if isinstance(image, Image.Image):
+        return cv2.cvtColor(np.array(image.convert("RGB")), cv2.COLOR_RGB2GRAY)
+
+    raise TypeError(f"Unsupported image type for edge detection: {type(image)}")
 
 """
 Always take the image and convert it into grayscale as edge detection is very difficut to perform on colored images
@@ -14,9 +34,14 @@ Sobel filter - It measures the change in the intensity in X and Y direction
 """
 
 
-def edge_by_sobel(image):
+async def edge_by_sobel(image):
 
-    img = cv2.imread(image, cv2.IMREAD_GRAYSCALE)
+    # this need on disk path
+    # img = cv2.imread(image, cv2.IMREAD_GRAYSCALE)
+
+    # this works with in-memory
+    img = _to_grayscale_array(image)
+
     # apply sobel edge detection
     sobelx = cv2.Sobel(img, cv2.CV_64F, 1, 0, ksize=3)
     sobely = cv2.Sobel(img, cv2.CV_64F, 0, 1, ksize=3)
@@ -42,9 +67,10 @@ and it uses second order differential
 
 """
 
-def edge_by_laplacian(image):
+async def edge_by_laplacian(image):
     
-    img = cv2.imread(image, cv2.IMREAD_GRAYSCALE)
+    # img = cv2.imread(image, cv2.IMREAD_GRAYSCALE)
+    img = _to_grayscale_array(image)
 
     laplacian = cv2.Laplacian(img, cv2.CV_64F)
 
@@ -66,9 +92,10 @@ Steps in Canny edge detection-
 4. Hysteresis Thresholding
 
 """
-def edge_by_canny(image):
+async def edge_by_canny(image):
 
-    img = cv2.imread(image, cv2.IMREAD_GRAYSCALE)
+    # img = cv2.imread(image, cv2.IMREAD_GRAYSCALE)
+    img = _to_grayscale_array(image)
     # gaussian blur
     blur = cv2.GaussianBlur(img, (7, 7), 1.2)
 

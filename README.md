@@ -16,9 +16,8 @@ User → Chat/Upload UI → Orchestrator Agent (LLM, tool-calling) → Skill Reg
 ### 4. Candidate Skills (v1 library)
 Edge detection
 OCR
-Classification
-Object detection
 Segementation
+Object detection
 
 ### 5. Tech Stack
 • Backend: Python, FastAPI, each skill as a route or Docker service
@@ -27,7 +26,7 @@ Segementation
 • Frontend: As of now, Steamlit for testing purposes.
 • Storage: local till development, later moving to the free-tier AWS instances.
 6. MVP Roadmap
-1.  Week 1–2: Wrap 3 skills (edge detection, classification, OCR) behind a unified schema; test standalone.
+1.  Week 1–2: Wrap 3 skills (edge detection, segmentation, OCR) behind a unified schema; test standalone.
 2.  Week 3: Build the agent loop (single tool call → result → respond).
 3.  Week 4: Add multi-step chaining + scratchpad (detect → crop → segment).
 4.  Week 5: Add 2–3 more skills, build the UI with overlay rendering.
